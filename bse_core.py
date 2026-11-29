@@ -996,7 +996,7 @@ PANEL_GROUPS = [
 ]
 
 
-def place_button(ui, cmd_def):
+def _place_native(ui, cmd_def):
     """Put the button in the first panel of each group that exists. Returns the ids."""
     placed = []
     for group in PANEL_GROUPS:
@@ -1465,3 +1465,11 @@ DEV_COMMANDS = {
     'export_run': dev_export_run,
     'export_dialog': dev_export_dialog,
 }
+
+# --- PSD toolbar tab (psd_tab.py, shared by the suite) ----------------------------------- #
+
+def place_button(ui, cmd_def, *args, **kw):
+    _place_native(ui, cmd_def, *args, **kw)
+    import psd_tab
+    psd_tab.adopt(ui, [(cmd_def.id, 'output')])
+    return ['PSD']

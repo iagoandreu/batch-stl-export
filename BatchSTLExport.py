@@ -213,6 +213,11 @@ def run(context):
 def stop(context):
     try:
         _stop_bridge()
+        try:
+            import psd_tab
+            psd_tab.unplace(_ui, _core().CMD_ID)
+        except Exception:
+            pass
         cmd_def = _ui.commandDefinitions.itemById(_core().CMD_ID)
         if cmd_def:
             cmd_def.deleteMe()          # takes its toolbar controls with it
