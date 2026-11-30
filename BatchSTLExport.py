@@ -214,8 +214,8 @@ def stop(context):
     try:
         _stop_bridge()
         try:
-            import psd_tab
-            psd_tab.unplace(_ui, _core().CMD_ID)
+            import psi_tab
+            psi_tab.unplace(_ui, _core().CMD_ID)
         except Exception:
             pass
         cmd_def = _ui.commandDefinitions.itemById(_core().CMD_ID)
